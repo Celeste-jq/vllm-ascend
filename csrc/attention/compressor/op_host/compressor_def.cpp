@@ -184,7 +184,9 @@ public:
             .ExtendCfgInfo("aclnnSupport.value", "support_aclnn");
         this->AICore().AddConfig("ascend910b", config910);
         this->AICore().AddConfig("ascend910_93", config910);
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950", aicore_config);
+#endif
     }
 };
 OP_ADD(Compressor, optiling::CompressorCompileInfo);

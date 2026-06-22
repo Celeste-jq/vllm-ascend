@@ -44,7 +44,9 @@ public:
             .DynamicRankSupportFlag(true)
             .DynamicShapeSupportFlag(true)
             .ExtendCfgInfo("opFile.value", "hc_pre_inv_rms");
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950", regbaseCfg);
+#endif
     }
 };
 OP_ADD(HcPreInvRms);

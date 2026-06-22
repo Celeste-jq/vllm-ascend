@@ -79,10 +79,14 @@ public:
 protected:
     bool IsCapable() override
     {
+#ifdef BUILD_WITH_3_8_PACKAGE
         if (socVersion != platform_ascendc::SocVersion::ASCEND950) {
             return false;
         }
         return true;
+#else
+        return false;
+#endif
     }
 
     ge::graphStatus GetPlatformInfo() override;

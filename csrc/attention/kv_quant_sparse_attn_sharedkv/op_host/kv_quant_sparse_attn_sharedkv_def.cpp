@@ -121,7 +121,9 @@ public:
             .NeedCheckSupportFlag(false)
             .PrecisionReduceFlag(true)
             .ExtendCfgInfo("aclnnSupport.value", "support_aclnn");
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950", aicore_config);
+#endif
     }
 };
 OP_ADD(KvQuantSparseAttnSharedkv);

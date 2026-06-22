@@ -86,7 +86,9 @@ public:
             .ExtendCfgInfo("coreType.value", "AiCore");
         this->AICore().AddConfig("ascend910b", aicoreConfig);
         this->AICore().AddConfig("ascend910_93", aicoreConfig);
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950", aicoreConfig);
+#endif
     }
 };
 OP_ADD(CausalConv1d);

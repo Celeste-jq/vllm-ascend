@@ -27,9 +27,14 @@ static const gert::Shape g_vec_1_shape = {1};
 
 static bool IsRegbaseNpuArch(NpuArch npuArch)
 {
+#ifdef BUILD_WITH_3_8_PACKAGE
     const static std::set<NpuArch> regbaseNpuArchs = {
         NpuArch::DAV_3510,
         NpuArch::DAV_5102};
+#else
+    const static std::set<NpuArch> regbaseNpuArchs = {
+        NpuArch::DAV_5102};
+#endif
     return regbaseNpuArchs.find(npuArch) != regbaseNpuArchs.end();
 }
 

@@ -49,7 +49,9 @@ public:
         this->Attr("layout").AttrType(OPTIONAL).Int(1);
         this->Attr("block_stride").AttrType(OPTIONAL).Int(0);
 
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950");
+#endif
     }
 };
 

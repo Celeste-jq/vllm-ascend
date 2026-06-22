@@ -330,9 +330,11 @@ ge::graphStatus HcPreSinkhornTiling::CalcMembaseOpTiling()
 }
 
 ge::graphStatus HcPreSinkhornTiling::CalcOpTiling() {
+#ifdef BUILD_WITH_3_8_PACKAGE
     if (socVersion_ == platform_ascendc::SocVersion::ASCEND950) {
         return CalcRegbaseOpTiling();
     }
+#endif
     return CalcMembaseOpTiling();
 }
 

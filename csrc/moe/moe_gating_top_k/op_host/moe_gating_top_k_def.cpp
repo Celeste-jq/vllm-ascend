@@ -63,7 +63,9 @@ public:
             .DynamicRankSupportFlag(true)
             .DynamicShapeSupportFlag(true)
             .ExtendCfgInfo("opFile.value", "moe_gating_top_k_apt");
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950", regbaseCfg);
+#endif
     }
 };
 

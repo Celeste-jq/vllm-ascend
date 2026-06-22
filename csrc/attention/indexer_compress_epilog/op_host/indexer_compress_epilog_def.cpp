@@ -52,7 +52,9 @@ public:
 
         this->Attr("quant_mode").AttrType(OPTIONAL).Int(1);
         this->Attr("round_scale").AttrType(OPTIONAL).Bool(true);
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950");
+#endif
     }
 };
 

@@ -76,6 +76,7 @@ ge::graphStatus Tiling4RotaryPositionEmbedding(gert::TilingContext *context)
     if (useFp32Rope && supportFp32Rope) {
         return Tiling4InplacePartialRotaryMul(context);
     }
+#ifdef BUILD_WITH_3_8_PACKAGE
     if (socVersion == platform_ascendc::SocVersion::ASCEND950)
     {
         std::vector<std::unique_ptr<RopeRegBaseTilingClass>> regBaseTilingCases;
@@ -101,9 +102,9 @@ ge::graphStatus Tiling4RotaryPositionEmbedding(gert::TilingContext *context)
         OPS_LOG_I(context, "Using tiling for ASCEND910_71");
         RotaryPosEmbeddingMembaseTilingClass rotaryPosEmbeddingMembaseTilingClass(context);
         return rotaryPosEmbeddingMembaseTilingClass.DoOpTiling();
-    } else {
-        return Tiling4InplacePartialRotaryMul(context);
     }
+#endif
+    return Tiling4InplacePartialRotaryMul(context);
 }
 
 ge::graphStatus TilingPrepareForRotaryPositionEmbedding(gert::TilingParseContext *context)

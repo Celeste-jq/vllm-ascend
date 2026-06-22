@@ -274,9 +274,13 @@ public:
 
     bool IsRegbaseSocVersion()
     {
+#ifdef BUILD_WITH_3_8_PACKAGE
         auto ascendcPlatform = platform_ascendc::PlatformAscendC(context_->GetPlatformInfo());
         auto socVersion = ascendcPlatform.GetSocVersion();
         return socVersion == platform_ascendc::SocVersion::ASCEND950;
+#else
+        return false;
+#endif
     }
 
     ge::graphStatus DoTiling()
@@ -320,7 +324,7 @@ public:
     }
 
 protected:
-    platform_ascendc::SocVersion socVersion_ = platform_ascendc::SocVersion::ASCEND950;
+    platform_ascendc::SocVersion socVersion_ = platform_ascendc::SocVersion::ASCEND910_93;
     int64_t b_{0};
     int64_t s_{0};
     int64_t n_{0};

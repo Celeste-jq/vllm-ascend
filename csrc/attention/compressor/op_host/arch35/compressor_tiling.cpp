@@ -196,6 +196,7 @@ ge::graphStatus CompressorTiling::SetTemplateId()
     if (context_->templateId == TemplateId::EMPTY_X) {
         return ge::GRAPH_SUCCESS;
     }
+#ifdef BUILD_WITH_3_8_PACKAGE
     if (socVersion_ == platform_ascendc::SocVersion::ASCEND950) {
         // 设置高性能模板
         if (context_->layout == LayoutType::LAYOUT_BSH && baseParams_->seqSize <= 4 && baseParams_->tokenSize <= 256) {
@@ -203,6 +204,7 @@ ge::graphStatus CompressorTiling::SetTemplateId()
         }
         return ge::GRAPH_SUCCESS;
     }
+#endif
     return ge::GRAPH_SUCCESS;
 }
 

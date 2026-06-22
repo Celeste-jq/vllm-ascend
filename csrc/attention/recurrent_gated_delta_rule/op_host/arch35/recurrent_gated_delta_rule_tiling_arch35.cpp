@@ -49,8 +49,12 @@ protected:
         if (platformInfo == nullptr) {
             return false;
         }
+#ifdef BUILD_WITH_3_8_PACKAGE
         auto ascendcPlatform = platform_ascendc::PlatformAscendC(platformInfo);
         return ascendcPlatform.GetSocVersion() == platform_ascendc::SocVersion::ASCEND950;
+#else
+        return false;
+#endif
     }
 
     ge::graphStatus GetShapeAttrsInfo() override

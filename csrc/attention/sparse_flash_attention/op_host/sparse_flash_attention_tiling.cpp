@@ -739,9 +739,11 @@ ge::graphStatus SFATilingCheck::CheckSingleParaSparseBlockSize() const
             *opParamInfo_.sparseBlockSize),
         return ge::GRAPH_FAILED);
 
+#ifdef BUILD_WITH_3_8_PACKAGE
     OP_CHECK_IF((npuArch_ == NpuArch::DAV_3510 && *opParamInfo_.sparseBlockSize != 1),
         OP_LOGE(opName_, "when soc version is Ascend950, sparse_block_size only support 1, but now is %d.",
         *opParamInfo_.sparseBlockSize), return ge::GRAPH_FAILED);
+#endif
     return ge::GRAPH_SUCCESS;
 }
 
@@ -1613,8 +1615,13 @@ ge::graphStatus SFAInfoParser::GetNpuInfo()
         OPS_REPORT_VECTOR_INNER_ERR(opName_, "num of core obtained is 0."), return GRAPH_FAILED);
 
     npuArch_ = ascendcPlatform.GetCurNpuArch();
+#ifdef BUILD_WITH_3_8_PACKAGE
     isA5_ = (npuArch_ == NpuArch::DAV_3510);
     if (npuArch_ != NpuArch::DAV_2201 && npuArch_ != NpuArch::DAV_3510) {
+#else
+    isA5_ = false;
+    if (npuArch_ != NpuArch::DAV_2201) {
+#endif
         OPS_REPORT_VECTOR_INNER_ERR(opName_, "Npu Arch Version[%d] is not support.", static_cast<int32_t>(npuArch_));
         return GRAPH_FAILED;
     }

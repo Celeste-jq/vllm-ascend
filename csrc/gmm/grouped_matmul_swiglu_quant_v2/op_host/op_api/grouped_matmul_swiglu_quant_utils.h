@@ -349,6 +349,7 @@ public:
         auto ret = CheckParams();
         CHECK_RET(ret == ACLNN_SUCCESS, ret);
 
+#ifdef BUILD_WITH_3_8_PACKAGE
         if (op::GetCurrentPlatformInfo().GetCurNpuArch() == NpuArch::DAV_3510) {
             auto x1MDim = gmmDsqParams_.x->GetViewShape().GetDim(0);
             auto x2NIndex = (*gmmDsqParams_.weight)[0]->GetViewShape().GetDimNum() - 1;
@@ -359,6 +360,7 @@ public:
                 return ACLNN_SUCCESS;
             }
         }
+#endif
         for (size_t i = 0; i < gmmDsqParams_.weight->Size(); i++) {
             auto *w = (*gmmDsqParams_.weight)[i];
             if (IsPrivateFormat(w->GetStorageFormat())) {

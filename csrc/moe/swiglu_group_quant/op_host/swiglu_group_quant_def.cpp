@@ -58,7 +58,9 @@ public:
         this->Attr("group_list_type").AttrType(OPTIONAL).Int(0);
         this->Attr("clamp_value").AttrType(OPTIONAL).Float(0.0f);
 
+#ifdef BUILD_WITH_3_8_PACKAGE
         this->AICore().AddConfig("ascend950");
+#endif
     }
 
 };

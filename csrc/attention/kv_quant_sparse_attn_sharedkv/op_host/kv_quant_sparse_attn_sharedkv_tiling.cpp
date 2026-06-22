@@ -73,10 +73,15 @@ ge::graphStatus KvQuantSASInfoParser::GetNpuInfo()
     OP_CHECK_IF(aicNum == 0 || aivNum == 0, OP_LOGE(opName_, "num of core obtained is 0."), return ge::GRAPH_FAILED);
 
     socVersion_ = ascendcPlatform.GetSocVersion();
+#ifdef BUILD_WITH_3_8_PACKAGE
     if (socVersion_ != platform_ascendc::SocVersion::ASCEND950) {
         OP_LOGE(opName_, "SOC Version[%d] is not support.", (int32_t)socVersion_);
         return GRAPH_FAILED;
     }
+#else
+    OP_LOGE(opName_, "KvQuantSparseAttnSharedkv is only supported for Ascend950 builds.");
+    return GRAPH_FAILED;
+#endif
 
     return ge::GRAPH_SUCCESS;
 }

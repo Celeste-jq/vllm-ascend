@@ -41,6 +41,9 @@ if (BUILD_OPEN_PROJECT)
     target_compile_options(op_host_aclnn PRIVATE
             $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++1z>
     )
+    if (BUILD_WITH_3_8_PACKAGE)
+        target_compile_definitions(op_host_aclnn PRIVATE BUILD_WITH_3_8_PACKAGE)
+    endif()
 
     add_library(op_host_aclnnInner SHARED EXCLUDE_FROM_ALL)
     target_link_libraries(op_host_aclnnInner PRIVATE
@@ -49,6 +52,9 @@ if (BUILD_OPEN_PROJECT)
     target_compile_options(op_host_aclnnInner PRIVATE
             $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++1z>
     )
+    if (BUILD_WITH_3_8_PACKAGE)
+        target_compile_definitions(op_host_aclnnInner PRIVATE BUILD_WITH_3_8_PACKAGE)
+    endif()
 
     add_library(op_host_aclnnExc SHARED EXCLUDE_FROM_ALL)
     target_link_libraries(op_host_aclnnExc PRIVATE
@@ -57,6 +63,9 @@ if (BUILD_OPEN_PROJECT)
     target_compile_options(op_host_aclnnExc PRIVATE
             $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++1z>
     )
+    if (BUILD_WITH_3_8_PACKAGE)
+        target_compile_definitions(op_host_aclnnExc PRIVATE BUILD_WITH_3_8_PACKAGE)
+    endif()
 
     # op api
     add_library(cust_opapi SHARED)
